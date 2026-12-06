@@ -359,6 +359,7 @@ details.grp summary::-webkit-details-marker{display:none}
         <button type="button" class="sec" id="ghCancel">Hủy</button>
       </div>
     </form>
+    <p class="hint" id="ghVer"></p>
     <p class="hint">Dùng kho <b>riêng tư (Private)</b>. Token được mã hóa bằng khóa két trước khi lưu trên máy này.</p>
   </div>
 </div>
@@ -529,6 +530,7 @@ async function ghConnectNew(cfg,pw){
   key=k;meta={salt,iter:r.blob.iter};state=data;ghc=cfg;
   await persist();await saveGhc();
 }
+const APP_VER='06/12/2026 · bản 2';
 /* Mã kết nối: repo + tệp + token, mã hoá bằng khoá két (cùng muối/vòng lặp với két). Dán sang máy khác + nhập mật khẩu chủ là tự điền. */
 async function makeConnCode(){
   if(!ghc||!key||!meta)throw new Error('Chưa bật đồng bộ GitHub trên máy này.');
@@ -537,6 +539,7 @@ async function makeConnCode(){
 }
 async function readConnCode(code,pw){
   const t=String(code||'').replace(/\s+/g,'');
+  if(t.indexOf('SE1.')===0)throw new Error('Đây là mã của Smart Expense (chi tiêu), không dùng cho MyVault. Hãy mở MyVault trên iPhone → Bảo mật → Sao chép mã kết nối (mã bắt đầu bằng MV1.).');
   if(t.indexOf('MV1.')!==0)throw new Error('Mã kết nối không đúng (phải bắt đầu bằng MV1.). Hãy dán đủ cả mã.');
   let blob;try{blob=JSON.parse(atob(t.slice(4)));}catch(e){throw new Error('Mã kết nối bị thiếu hoặc hỏng. Hãy sao chép lại từ máy đã kết nối.');}
   if(!blob||typeof blob.salt!=='string'||typeof blob.iv!=='string'||typeof blob.data!=='string'||!(blob.iter>=100000&&blob.iter<=2000000))throw new Error('Mã kết nối không hợp lệ.');
@@ -922,7 +925,13 @@ function openGh(mode){
   $('gh').classList.add('on');
   setTimeout(()=>$('ghRepo').focus(),50);
 }
+$('ghVer').textContent='Phiên bản app: '+APP_VER;
 $('ghBtn').onclick=()=>openGh('enable');
+/* Tự nhận ra mã dán nhầm vào ô khác: chuyển sang ô Mã kết nối */
+['ghRepo','ghPath','ghToken'].forEach(id=>$(id).addEventListener('input',()=>{
+  const v=$(id).value.trim();
+  if(/^(MV1|SE1)\./.test(v)){$('ghCode').value=v;$(id).value=(id==='ghPath'?'vault.json':'');$('ghCode').dispatchEvent(new Event('input'));ghMsg('Đã chuyển mã vào ô Mã kết nối. Nhập mật khẩu chủ rồi bấm Kết nối.',true);}
+}));
 $('ghCode').addEventListener('input',()=>{
   const has=!!$('ghCode').value.trim();
   $('ghPwBox').classList.toggle('hide',!(ghMode==='fetch'||has));
