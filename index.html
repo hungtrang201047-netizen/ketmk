@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>MyVault – Két mật khẩu</title>
+<meta name="theme-color" content="#1f2733">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyVault">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#F5F7FA;--card:#fff;--ink:#1E293B;--mut:#64748B;--navy:#0F2A5C;--pri:#2563EB;--pri2:#1D4ED8;--line:#E2E8F0;--soft:#EAF1FE;--ok:#16A34A;--warn:#D97706;--bad:#DC2626;--r:12px}
 *{box-sizing:border-box}
@@ -530,7 +537,7 @@ async function ghConnectNew(cfg,pw){
   key=k;meta={salt,iter:r.blob.iter};state=data;ghc=cfg;
   await persist();await saveGhc();
 }
-const APP_VER='06/12/2026 · bản 2';
+const APP_VER='11/12/2026 · bản 3 (icon mới)';
 /* Mã kết nối: repo + tệp + token, mã hoá bằng khoá két (cùng muối/vòng lặp với két). Dán sang máy khác + nhập mật khẩu chủ là tự điền. */
 async function makeConnCode(){
   if(!ghc||!key||!meta)throw new Error('Chưa bật đồng bộ GitHub trên máy này.');
